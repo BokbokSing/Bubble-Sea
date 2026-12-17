@@ -1,0 +1,64 @@
+/* Chrome 61 baseline, with the existing modern declarations left as enhancements. */
+html,body,#root{height:100%;-webkit-touch-callout:none}
+html{touch-action:manipulation}
+button,input{-webkit-appearance:none}
+button,img{-webkit-user-select:none}
+button:focus,a:focus{outline:3px solid #fff4aa;outline-offset:5px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+[inert]{pointer-events:none}
+[data-art-state="loading"],[data-art-state="failed"]{visibility:hidden}
+.artwork-notice{position:fixed;left:16px;right:16px;bottom:80px;bottom:calc(80px + var(--native-safe-bottom,var(--safe-area-inset-bottom,0px)));z-index:80;display:flex;align-items:center;justify-content:center;padding:10px;background:#173b50;color:#feffff;border:2px solid #95d3c2;font-size:12px}
+.artwork-notice .pixel-button{margin-left:12px;padding:8px}
+.app{min-height:100vh;min-height:var(--app-height,100vh)}
+.sea{height:100vh;height:var(--app-height,100vh)}
+.sea-header{top:30px;top:calc(var(--native-menu-bottom,var(--safe-area-inset-top,0px)) + 30px)}
+.collection-header{padding-top:28px;padding-top:calc(var(--native-menu-bottom,var(--safe-area-inset-top,0px)) + 28px)}
+.mixer-screen .mixer-header{padding-top:28px;padding-top:calc(var(--native-menu-bottom,var(--safe-area-inset-top,0px)) + 28px)}
+.sea-toolbar{bottom:28px;bottom:calc(28px + var(--native-safe-bottom,var(--safe-area-inset-bottom,0px)))}
+.mixer-screen{min-height:100vh;min-height:var(--app-height,100vh);-webkit-overflow-scrolling:touch}
+.mixer-screen .mixer-controls{padding-bottom:32px;padding-bottom:calc(32px + var(--native-safe-bottom,var(--safe-area-inset-bottom,0px)))}
+/* Share spare vertical space above and below the complete workshop. Auto
+   margins collapse on short screens, so every action remains scrollable. */
+.mixer-screen .mixer-stage{margin-top:auto;margin-bottom:0}
+.mixer-screen .mixer-controls{margin-bottom:auto;flex-shrink:0}
+.mixer-screen .mixer-progress{position:absolute;left:50%;bottom:8px;transform:translateX(-50%)}
+/* Give the picker its own breathing room while keeping the bottle group a
+   little above centre. Compact viewports retain the scrollable layout. */
+@media(max-width:600px) and (min-height:740px),(min-width:601px) and (min-height:820px){
+ .mixer-screen{--mixer-picker-lift:24px;padding-bottom:24px}
+}
+.jar-button.empty-jar,.jar-button.empty-jar:hover{cursor:pointer}
+.dialog{width:100%;max-width:440px;max-height:100%}
+.dialog-wide{max-width:620px}
+.photo-preview img{max-height:52vh}
+@supports(max-height:min(52vh,480px)){.photo-preview img{max-height:min(52vh,480px)}}
+.pixel-scrollbar:focus{outline:2px dashed #c4d4f6;outline-offset:2px}
+.wordmark{flex-shrink:0}
+.header-right{min-width:0}
+.no-flex-gap .pixel-button>*+*{margin-left:10px}
+.no-flex-gap .header-right>*+*{margin-left:22px}
+.no-flex-gap .toolbar-group>*+*{margin-left:18px}
+.no-flex-gap .wordmark>small{margin-top:8px}
+.no-flex-gap .wordmark>span>.pixel-icon{margin-right:10px}
+.no-flex-gap .shelf-pagination>*+*{margin-left:20px}
+.no-flex-gap .bubble-name-button>*+*,.no-flex-gap .follow-author>*+*{margin-left:6px}
+.no-flex-gap .preset-pool>*+*{margin-left:18px}
+.no-flex-gap .preset-bubble>span{margin-top:12px}
+.no-flex-gap .mixer-controls>*+*{margin-top:18px}
+.no-flex-gap .mixer-progress>*+*,.no-flex-gap .tutorial-dots>*+*{margin-left:6px}
+.no-flex-gap .pixel-scroll-thumb>*+*{margin-left:3px}
+.no-flex-gap .charge-track>*+*{margin-left:2px}
+.no-flex-gap .dialog-actions>*+*{margin-left:16px}
+@media(orientation:portrait){.no-flex-gap .sea-header .help-button,.no-flex-gap .sea-header .camera-button{margin-left:0}}
+@media(max-width:600px){
+ .sea-toolbar{bottom:12px;bottom:calc(12px + var(--native-safe-bottom,var(--safe-area-inset-bottom,0px)))}
+ .wordmark>span{font-size:20px;white-space:nowrap}
+ .wordmark small{font-size:10px;letter-spacing:1px}
+ .sea-header{top:24px;top:calc(var(--native-menu-bottom,var(--safe-area-inset-top,0px)) + 24px)}
+ .collection-header,.mixer-screen .mixer-header{padding-top:24px;padding-top:calc(var(--native-menu-bottom,var(--safe-area-inset-top,0px)) + 24px)}
+ .no-flex-gap .header-right>*+*{margin-left:12px}
+ .no-flex-gap .toolbar-group>*+*{margin-left:10px}
+ .no-flex-gap .sea-toolbar .pixel-button>*+*{margin-left:5px}
+ .no-flex-gap .preset-pool>*+*{margin-left:4px}
+ .modal-backdrop{padding:18px;padding-top:calc(18px + var(--safe-area-inset-top,0px));padding-bottom:calc(18px + var(--native-safe-bottom,var(--safe-area-inset-bottom,0px)))}
+}

@@ -1,0 +1,71 @@
+/* Source canvas coordinates are retained; PNGs are 10x, layout sizes are not. */
+.bottle-area{width:144px;height:252px}
+.bottle{width:100%;height:100%}
+.bottle-art{position:absolute;inset:0;display:block}
+.bottle-art>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bottle-body-art{z-index:1}
+.bottle-cap-art{z-index:5;transform-origin:50% 13%;transition:transform .32s steps(6)}
+.bottle-cap-art.cap-open{visibility:visible;opacity:1;transform:translate(-40%,-12%) rotate(-24deg)}
+.bottle-front-art{display:block;width:100%;height:100%}
+.phase-dipping .wand{z-index:4}
+.bottle-area.bottle-occluder{z-index:5;pointer-events:none}
+.bottle-area.bottle-decoration{z-index:6;pointer-events:none}
+.polished-tag{position:absolute;z-index:6;pointer-events:none}
+.tag-art{position:absolute;inset:0;width:100%;height:100%}
+.tag-image-window{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tag-image-window img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.wand .wand-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wand>img{position:relative}
+
+/* The artist's blue back and translucent front already supply the water/glass. */
+.polished-jar .jar-back-art{z-index:1}
+.polished-jar .jar-contents{left:17.5%;top:40.384615%;width:67.5%;height:48.076923%;z-index:2}
+.polished-jar .jar-front-art{z-index:3}
+.polished-jar .jar-cap-art{z-index:4;transform-origin:50% 12.5%;transition:transform .32s steps(6)}
+.polished-jar.jar-open .jar-cap-art{transform:translate(-16%,-22%) rotate(-16deg)}
+.capture-jar:not(.caught) .jar-cap-art{animation:polished-jar-open .32s steps(6) both}
+.capture-jar.caught .jar-cap-art{animation:polished-jar-close .85s steps(8) both}
+.polished-jar.jar-releasing .jar-contents{animation:polished-jar-release 1s steps(18) both}
+@keyframes polished-jar-open{from{transform:none}to{transform:translate(-16%,-22%) rotate(-16deg)}}
+@keyframes polished-jar-close{0%,75%{transform:translate(-16%,-22%) rotate(-16deg)}100%{transform:none}}
+@keyframes polished-jar-release{0%,25%{transform:translateY(0);opacity:1;z-index:2}26%{z-index:5}85%{opacity:1}100%{transform:translateY(-250%) scale(.85);opacity:0;z-index:5}}
+
+/* A single board per row. Only its middle section repeats. */
+.polished-shelf{--jar-width:84px;--jar-height:109.2px;--wood-height:32px}
+.polished-shelf .jar-button .jar{width:var(--jar-width);height:var(--jar-height)}
+.polished-shelf .jar-button.empty-jar,.polished-shelf .jar-button.empty-jar:hover{opacity:1}
+.shelf-cell .wood-board{display:none;position:absolute;left:0;top:calc(var(--jar-height) - 2px);width:400%;height:var(--wood-height);z-index:0;pointer-events:none}
+.polished-shelf .shelf-cell:nth-child(4n+1) .wood-board{display:flex}
+.wood-end{height:100%;width:calc(var(--wood-height)*.75);flex-shrink:0}
+.wood-middle{flex:1;background-repeat:repeat-x;background-size:auto 100%;image-rendering:pixelated}
+.polished-shelf .jar-caption{margin-top:calc(var(--wood-height) - 2px)}
+
+/* The funnel's outlet and the bottle mouth share the same native anchor. */
+.mixer-stage{--bottle-width:144px;--bottle-top:185px;--bottle-x:56%;--funnel-width:160px;--bottle-height:calc(var(--bottle-width)*1.75);--funnel-height:calc(var(--funnel-width)*.625)}
+.workshop-bottle,.workshop-occluder{position:absolute;left:var(--bottle-x);top:var(--bottle-top);width:var(--bottle-width);height:var(--bottle-height);transform:translateX(-50%)}
+.workshop-occluder{z-index:5;pointer-events:none}
+.workshop-bottle .bottle-cap-art.cap-open{visibility:visible}
+.funnel{left:var(--bottle-x);top:calc(var(--bottle-top) + var(--bottle-width)/3 - var(--funnel-height));width:var(--funnel-width);height:var(--funnel-height);transform:translateX(-51.25%)}
+.mixer-withdrawing .ingredient-card,.mixer-closing .ingredient-card{visibility:hidden}
+.mixer-withdrawing .funnel{animation:funnel-withdraw .36s steps(8) both;pointer-events:none}
+.mixer-closing .funnel,.mixer-filled .funnel{opacity:0;transform:translate(-51.25%,-80px);transition:none;pointer-events:none}
+@keyframes funnel-withdraw{0%{transform:translate(-51.25%,0);opacity:1}75%{opacity:1}100%{transform:translate(-51.25%,-80px);opacity:0}}
+
+@media(min-width:1600px){.bottle-area{width:168px;height:294px}}
+@media(max-width:900px){.bottle-area{width:120px;height:210px}}
+@media(max-width:600px){
+  .sea{--bottle-left:30%}
+  .sea>.bottle-area{width:96px;height:168px;bottom:128px}
+  .polished-shelf{--jar-width:68px;--jar-height:88.4px;--wood-height:24px}
+  .polished-shelf .shelf-cell:nth-child(4n+1) .wood-board{display:none}
+  .polished-shelf .shelf-cell:nth-child(3n+1) .wood-board{display:flex;width:300%}
+  .mixer-stage{--bottle-width:120px;--bottle-top:180px;--funnel-width:136px}
+}
+@media(max-height:700px) and (max-width:600px){
+  .sea>.bottle-area{width:84px;height:147px;bottom:110px}
+  .mixer-stage{--bottle-width:102px;--bottle-top:145px;--funnel-width:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bottle-cap-art,.polished-jar .jar-cap-art{transition:none}
+  .polished-jar .jar-contents img{animation:none}
+}

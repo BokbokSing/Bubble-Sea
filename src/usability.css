@@ -1,0 +1,39 @@
+/* Keep input dialogs inside the visual viewport when the phone keyboard is open. */
+.modal-backdrop{inset:auto;box-sizing:border-box;padding:24px;overflow:hidden;overscroll-behavior:contain}
+.dialog{max-height:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex-shrink:0;scroll-padding:20px 0 80px}
+.pixel-input{font-size:16px;line-height:24px;min-height:48px}
+.rename-form .dialog-actions{gap:16px;flex-wrap:wrap}
+.rename-form .dialog-actions button{flex:1;min-width:90px}
+.export-buttons{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:4px}
+.export-buttons .pixel-button{padding:10px 8px;gap:6px}
+.export-buttons-single{grid-template-columns:1fr}
+.artwork-credit{font-size:12px;line-height:1.8;color:#47746b;margin:18px 0 4px;overflow-wrap:anywhere}
+.inspect-hint{font-size:12px;line-height:1.8;color:#47746b;margin:0 0 12px;padding:8px;background:#dcebd9}
+.collection-actions{margin-top:14px;text-align:center}
+.follow-author{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:#47746b;padding:12px;min-height:44px;margin-top:10px;font-size:12px}
+.follow-author:disabled{opacity:1;color:#718d84}
+.release-button{margin-top:12px}
+.export-message{font-size:12px;line-height:1.8;color:#47746b;text-align:center;margin:10px 0}
+.pattern-use-note,.photo-publish-hint{font-size:12px;line-height:1.8;color:#47746b;text-align:center;margin:12px 0 4px}
+.photo-preview{display:flex;justify-content:center;min-height:0}
+.photo-preview img{display:block;max-width:100%;max-height:min(52svh,480px);width:auto;height:auto;object-fit:contain;image-rendering:pixelated}
+.photo-actions{margin-top:20px}
+.tutorial-tip{position:absolute;z-index:12;top:25%;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 48px);padding:14px 18px;text-align:center;pointer-events:none}
+.tutorial-tip p{font-size:12px;line-height:1.8;margin:10px 0 3px}
+.tutorial-dots{display:flex;justify-content:center;gap:6px}
+.tutorial-dots i{display:block;width:6px;height:6px;background:#bbcec3}.tutorial-dots i.active{background:#498a91}
+.tutorial-skip{border:0;background:none;color:#648078;padding:8px;min-height:32px;font-size:12px;text-decoration:underline;text-underline-offset:4px;pointer-events:auto}
+.tutorial-hand{position:absolute;z-index:11;pointer-events:none;color:#fff2ba;filter:drop-shadow(2px 0 #264d64) drop-shadow(-2px 0 #264d64) drop-shadow(0 2px #264d64)}
+.handle-hint{filter:drop-shadow(2px 0 #264d64) drop-shadow(-2px 0 #264d64) drop-shadow(0 2px #264d64)}
+.handle-hint svg,.tutorial-hand svg{display:block}
+.tutorial-dip{animation:guide-drag 2.6s steps(18) infinite}
+.tutorial-blow,.tutorial-capture,.tutorial-pick{animation:guide-tap 1.6s steps(4) infinite}
+@keyframes guide-drag{0%,15%{transform:translate(0,0);opacity:1}70%,85%{transform:translate(var(--guide-dx),var(--guide-dy));opacity:1}100%{transform:translate(var(--guide-dx),var(--guide-dy));opacity:0}}
+@keyframes guide-tap{0%,100%{transform:translate(0,5px)}50%{transform:translate(0,-5px)}}
+@media(max-width:600px){
+  .modal-backdrop{padding:18px; padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .dialog{padding:20px}.dialog h2{font-size:22px}
+  .dialog .inspect-jar .jar-large{width:148px;height:192.4px}.inspect-jar{margin:8px 0 12px}
+  .tutorial-tip{top:25%;padding:12px 14px;max-width:calc(100% - 40px)}
+}
+@media(prefers-reduced-motion:reduce){.tutorial-hand{animation:none}}
